@@ -2845,4 +2845,4 @@ body:has(.sys-hero) .char-rope { --rope: var(--pink-text); }
 .robo-yell, .robo-yell.is-visible { transform: none; }
 
 /* Research papers: one full-width horizontal card per row */
-#publications .proj-grid { grid-template-columns: 1fr; }
+.papers-grid { grid-template-columns: 1fr; }
