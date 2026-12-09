@@ -2846,3 +2846,21 @@ body:has(.sys-hero) .char-rope { --rope: var(--pink-text); }
 
 /* Research papers: one full-width horizontal card per row */
 .papers-grid { grid-template-columns: 1fr; }
+
+/* ===== QA fixes (2026-12-09) ===== */
+/* About: speech bubble stays inside the page (no sideways scroll on tablets) */
+.about-robot-slot .char-speech { left: auto; right: -4px; transform: scale(0.4); transform-origin: right bottom; }
+.about-robot-slot .char-speech.is-visible { transform: scale(1); }
+.about-robot-slot .char-speech::after { left: auto; right: 14px; transform: none; }
+/* Pop-ups: long titles wrap instead of pushing the close button off-screen */
+.pub-modal .win-header { padding-top: 0.6rem; padding-bottom: 0.6rem; }
+.pub-modal .win-title { white-space: normal; line-height: 1.7; min-width: 0; align-items: flex-start; }
+.pub-modal .win-title .win-idx { white-space: nowrap; }
+.pub-modal-close { flex-shrink: 0; }
+/* Home on phones: room cards were 170px tall with empty space */
+@media (max-width: 640px) { .sys-menu-item { flex: 0 0 auto; } }
+/* Smallest pixel text bumped up for readability */
+.about-side-meta { font-size: 0.56rem; }
+.talk-stance { font-size: 0.55rem; line-height: 1.6; }
+.talk-event { font-size: 0.56rem; }
+.start-hint { font-size: 0.56rem; opacity: 0.75; }
